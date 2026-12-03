@@ -752,6 +752,16 @@
 <script>
 // ─── Clerk auth gate ─────────────────────────────────────────────────────────
 window.addEventListener('load', async () => {
+  // Wait for Clerk script to fully load (it's async so may not be ready at load event)
+  if (typeof window.Clerk === 'undefined') {
+    await new Promise(resolve => {
+      const interval = setInterval(() => {
+        if (typeof window.Clerk !== 'undefined') { clearInterval(interval); resolve(); }
+      }, 50);
+      setTimeout(() => { clearInterval(interval); resolve(); }, 10000); // 10s timeout
+    });
+  }
+  if (typeof window.Clerk === 'undefined') { window.location.href = '/login'; return; }
   try {
     await window.Clerk.load();
   } catch(e) {
