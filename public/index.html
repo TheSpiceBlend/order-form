@@ -751,7 +751,7 @@
 
 <script>
 // ─── Clerk auth gate ─────────────────────────────────────────────────────────
-window.addEventListener('load', async () => {
+async function initAuth() {
   // Wait for Clerk script to fully load (it's async so may not be ready at load event)
   if (typeof window.Clerk === 'undefined') {
     await new Promise(resolve => {
@@ -1104,6 +1104,7 @@ function forgetMe() {
   const forgetBtn = document.getElementById('forgetBtn');
   if (forgetBtn) forgetBtn.style.display = 'none';
 }
+initAuth();
 </script>
 </body>
 </html>
