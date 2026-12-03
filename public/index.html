@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=devie-width, initial-scale=1.0">
 <title>The Spice Blend — Saturday Lunch Order</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <!-- Clerk auth — same key as login.html -->
@@ -774,7 +774,7 @@ async function initAuth() {
   if (!window.Clerk.user) {
     await new Promise(resolve => {
       const unsub = window.Clerk.addListener(({ user }) => {
-        if (user !== undefined) { unsub(); resolve(); }
+                  if (user) { unsub(); resolve(); }
       });
       setTimeout(resolve, 5000); // 5s max wait
     });
@@ -819,7 +819,7 @@ async function initAuth() {
     nameEl.textContent = (clerkFirst + ' ' + clerkLast).trim() || clerkEmail;
     banner.style.display = 'block';
   }
-});
+}
 
 async function signOut() {
   await window.Clerk.signOut();
