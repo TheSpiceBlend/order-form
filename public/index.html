@@ -770,8 +770,16 @@ async function initAuth() {
     return;
   }
 
+  // Wait for Clerk session to fully hydrate (user may be null briefly after load())
   if (!window.Clerk.user) {
-    // Not signed in — redirect to login
+    await new Promise(resolve => {
+      const unsub = window.Clerk.addListener(({ user }) => {
+        if (user !== undefined) { unsub(); resolve(); }
+      });
+      setTimeout(resolve, 5000); // 5s max wait
+    });
+  }
+  if (!window.Clerk.user) {
     window.location.href = '/login';
     return;
   }
